@@ -2,7 +2,7 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const source = fileURLToPath(new URL('.', import.meta.url))
-const target = source + '../outputs/SOIL-Voice-Cloud-Windows-x64-v0.1.1/'
+const target = (process.env.SOIL_VOICE_CLOUD_OUTPUT || source + '../outputs/SOIL-Voice-Cloud-Windows-x64-v0.1.2') + '/'
 mkdirSync(target + 'transfer', { recursive: true })
 function copyGuide(file) {
   const updated = readFileSync(source + file, 'utf8')
@@ -11,6 +11,7 @@ function copyGuide(file) {
   writeFileSync(target + file, updated)
 }
 copyGuide('README.md')
+cpSync(source + '../docs/SOIL-Voice-使用指南-v2.html', target + 'SOIL-Voice-使用指南.html')
 cpSync(source + 'guide-images', target + 'guide-images', { recursive: true })
 for (const guide of ['01_自己的電腦換機.html', '02_其他老師首次安裝.html']) {
   copyGuide(guide)

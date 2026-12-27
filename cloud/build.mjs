@@ -222,7 +222,7 @@ if (!bundledWorker.includes('INLINE_ASSETS') || bundledWorker.includes('env.ASSE
 }
 writeFileSync(app + 'worker-bundle.mjs', bundledWorker)
 
-const target = '../outputs/SOIL-Voice-Cloud-Windows-x64-v0.1.1'
+const target = process.env.SOIL_VOICE_CLOUD_OUTPUT || '../outputs/SOIL-Voice-Cloud-Windows-x64-v0.1.2'
 if (!existsSync(target)) {
   cpSync('../node_modules/electron/dist', target, { recursive: true, filter: path => !path.endsWith('default_app.asar') })
   renameSync(target + '/electron.exe', target + '/SOIL-Voice-Cloud.exe')

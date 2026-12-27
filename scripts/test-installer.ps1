@@ -1,13 +1,13 @@
 param([Parameter(Mandatory=$true)][ValidateSet('Local','Cloud')][string]$Variant)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$target = Join-Path $root "outputs\installer-test-v0.1.1-$Variant"
+$target = Join-Path $root "outputs\installer-test-v0.1.2-$Variant"
 if (Test-Path -LiteralPath $target) { throw "Test folder already exists: $target" }
 $env:SOIL_VOICE_INSTALL_TEST = '1'
-$setup = Join-Path $root "outputs\SOIL-Voice-$Variant-Setup-v0.1.1.exe"
+$setup = Join-Path $root "outputs\SOIL-Voice-$Variant-Setup-v0.1.2.exe"
 $process = Start-Process -FilePath $setup -ArgumentList @('/S', "/D=$target") -Wait -PassThru -WindowStyle Hidden
 if ($process.ExitCode -ne 0) { throw "Installer failed: $($process.ExitCode)" }
-$sourceName = if ($Variant -eq 'Local') { 'SOIL-Voice-Windows-x64-v0.1.1' } else { 'SOIL-Voice-Cloud-Windows-x64-v0.1.1' }
+$sourceName = if ($Variant -eq 'Local') { 'SOIL-Voice-Windows-x64-v0.1.2' } else { 'SOIL-Voice-Cloud-Windows-x64-v0.1.2' }
 $exeName = if ($Variant -eq 'Local') { 'SOIL-Voice.exe' } else { 'SOIL-Voice-Cloud.exe' }
 $source = Join-Path $root "outputs\$sourceName"
 $files = Get-ChildItem -LiteralPath $source -File -Recurse

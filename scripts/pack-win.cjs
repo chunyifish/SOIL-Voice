@@ -8,13 +8,15 @@ const FORBIDDEN_PATTERNS = [/\.dpapi($|\.)/i, /\.micteacher$/i, /^\.env($|\.)/i,
 
 const root = path.resolve(__dirname, '..')
 const outputsDir = path.join(root, 'outputs')
-const portableDir = path.join(outputsDir, 'SOIL-Voice-Windows-x64-v0.1.1')
+const outputSuffix = process.env.SOIL_VOICE_BUILD_SUFFIX || 'v0.1.2'
+if (!/^[a-z0-9.-]+$/i.test(outputSuffix)) throw new Error('Invalid SOIL_VOICE_BUILD_SUFFIX')
+const portableDir = path.join(outputsDir, `SOIL-Voice-Windows-x64-${outputSuffix}`)
 const cacheDir = path.join(outputsDir, '.cache')
 const cloudflaredCache = path.join(cacheDir, 'cloudflared.exe')
 const stageAppDir = path.join(outputsDir, '.stage-app')
 const stageZipDir = path.join(outputsDir, '.stage-zip')
 const stagedPortableDir = path.join(stageZipDir, 'SOIL-Voice')
-const zipPath = path.join(outputsDir, 'SOIL-Voice-Windows-x64-v0.1.1.zip')
+const zipPath = path.join(outputsDir, `SOIL-Voice-Windows-x64-${outputSuffix}.zip`)
 const shaPath = `${zipPath}.sha256`
 
 function sha256(filePath) {
@@ -154,6 +156,7 @@ async function main() {
   const appAsarPath = path.join(stagedPortableDir, 'resources', 'app.asar')
   await asar.createPackage(stageAppDir, appAsarPath)
   fs.copyFileSync(cloudflaredPath, path.join(stagedPortableDir, 'resources', 'cloudflared.exe'))
+  fs.copyFileSync(path.join(root, 'docs', 'SOIL-Voice-使用指南-v2.html'), path.join(stagedPortableDir, 'SOIL-Voice-使用指南.html'))
   fs.writeFileSync(path.join(stagedPortableDir, '使用說明.txt'),
     'SOIL Voice 本機版\r\n請完整解壓縮後執行 SOIL-Voice.exe。\r\n選擇麥克風與目標語言，輸入 Gemini 金鑰後開始翻譯。\r\n此版本沿用同一 Windows 帳戶的原 MicInterpreter 設定。\r\n')
 

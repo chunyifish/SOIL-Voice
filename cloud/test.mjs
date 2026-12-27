@@ -10,7 +10,7 @@ import { resolve } from 'node:path'
 import WebSocket from 'ws'
 
 const folder = mkdtempSync('dist/qa-')
-extractAll('../outputs/SOIL-Voice-Cloud-Windows-x64-v0.1.1/resources/app.asar', folder)
+extractAll(process.env.SOIL_VOICE_TEST_ASAR || '../outputs/SOIL-Voice-Cloud-Windows-x64-v0.1.2/resources/app.asar', folder)
 const { connectRoom } = createRequire(import.meta.url)(resolve(folder, 'app/relay.cjs'))
 const { normalizeOrigin, validateKey } = createRequire(import.meta.url)(resolve(folder, 'app/cloud-store.cjs'))
 const { deployClassroom } = createRequire(import.meta.url)(resolve(folder, 'app/deploy-cloudflare.cjs'))
