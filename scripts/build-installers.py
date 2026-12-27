@@ -6,12 +6,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 NSIS = Path(os.environ['SOIL_VOICE_MAKENSIS'])
 OUT = ROOT / 'outputs'
-BUILD = OUT / 'installer-build-logo-v1'
+BUILD = OUT / 'installer-build-v0.1.1'
 BUILD.mkdir(exist_ok=True)
 
 for variant, folder, exe in [
-    ('Local', 'SOIL-Voice-Windows-x64-logo-v1', 'SOIL-Voice.exe'),
-    ('Cloud', 'SOIL-Voice-Cloud-Windows-x64-logo-v1', 'SOIL-Voice-Cloud.exe'),
+    ('Local', 'SOIL-Voice-Windows-x64-v0.1.1', 'SOIL-Voice.exe'),
+    ('Cloud', 'SOIL-Voice-Cloud-Windows-x64-v0.1.1', 'SOIL-Voice-Cloud.exe'),
 ]:
     source = OUT / folder
     if not (source / exe).is_file():
@@ -24,7 +24,7 @@ for variant, folder, exe in [
     remove = [f'  Delete "$INSTDIR\\{esc(p)}"' for p in files]
     dirs = sorted({p.parent for p in files if p.parent != Path('.')}, key=lambda p: len(p.parts), reverse=True)
     remove += [f'  RMDir "$INSTDIR\\{esc(p)}"' for p in dirs]
-    out_file = OUT / f'SOIL-Voice-{variant}-Setup-logo-v1.exe'
+    out_file = OUT / f'SOIL-Voice-{variant}-Setup-v0.1.1.exe'
     script = f'''Unicode True
 !include "MUI2.nsh"
 Name "SOIL Voice {variant}"
@@ -54,7 +54,7 @@ Section
   WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SOILVoice{variant}" "DisplayName" "SOIL Voice {variant}"
   WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SOILVoice{variant}" "UninstallString" '"$INSTDIR\\Uninstall.exe"'
   WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SOILVoice{variant}" "DisplayIcon" "$INSTDIR\\{exe}"
-  WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SOILVoice{variant}" "DisplayVersion" "0.1.0"
+  WriteRegStr HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SOILVoice{variant}" "DisplayVersion" "0.1.1"
   WriteRegDWORD HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SOILVoice{variant}" "NoModify" 1
   WriteRegDWORD HKCU "Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\SOILVoice{variant}" "NoRepair" 1
   done:

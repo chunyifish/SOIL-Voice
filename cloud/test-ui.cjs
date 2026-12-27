@@ -72,7 +72,7 @@ if (!process.versions.electron) {
     throw new Error('timeout: ' + reason)
   }
 
-  require(process.env.SOIL_VOICE_TEST_MAIN || path.resolve(__dirname, '../outputs/SOIL-Voice-Cloud-Windows-x64-logo-v2/resources/app.asar/app/main.cjs'))
+  require(process.env.SOIL_VOICE_TEST_MAIN || path.resolve(__dirname, '../outputs/SOIL-Voice-Cloud-Windows-x64-v0.1.1/resources/app.asar/app/main.cjs'))
 
   app.whenReady().then(async () => {
     let teacher

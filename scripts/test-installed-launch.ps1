@@ -1,9 +1,9 @@
 param([Parameter(Mandatory=$true)][ValidateSet('Local','Cloud')][string]$Variant)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$target = Join-Path $root "outputs\installer-test-$Variant"
+$target = Join-Path $root "outputs\installer-test-v0.1.1-$Variant"
 $exeName = if ($Variant -eq 'Local') { 'SOIL-Voice.exe' } else { 'SOIL-Voice-Cloud.exe' }
-$profile = Join-Path $root "outputs\installer-test-profile-$Variant"
+$profile = Join-Path $root "outputs\installer-test-profile-v0.1.1-$Variant"
 New-Item -ItemType Directory -Path $profile -Force | Out-Null
 $env:APPDATA = $profile
 $env:LOCALAPPDATA = $profile

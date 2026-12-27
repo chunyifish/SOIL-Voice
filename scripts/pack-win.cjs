@@ -8,13 +8,13 @@ const FORBIDDEN_PATTERNS = [/\.dpapi($|\.)/i, /\.micteacher$/i, /^\.env($|\.)/i,
 
 const root = path.resolve(__dirname, '..')
 const outputsDir = path.join(root, 'outputs')
-const portableDir = path.join(outputsDir, 'SOIL-Voice-Windows-x64-logo-v2')
+const portableDir = path.join(outputsDir, 'SOIL-Voice-Windows-x64-v0.1.1')
 const cacheDir = path.join(outputsDir, '.cache')
 const cloudflaredCache = path.join(cacheDir, 'cloudflared.exe')
 const stageAppDir = path.join(outputsDir, '.stage-app')
 const stageZipDir = path.join(outputsDir, '.stage-zip')
 const stagedPortableDir = path.join(stageZipDir, 'SOIL-Voice')
-const zipPath = path.join(outputsDir, 'SOIL-Voice-Windows-x64-logo-v2.zip')
+const zipPath = path.join(outputsDir, 'SOIL-Voice-Windows-x64-v0.1.1.zip')
 const shaPath = `${zipPath}.sha256`
 
 function sha256(filePath) {

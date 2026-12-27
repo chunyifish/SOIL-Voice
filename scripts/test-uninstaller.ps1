@@ -1,7 +1,7 @@
 param([Parameter(Mandatory=$true)][ValidateSet('Local','Cloud')][string]$Variant)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$target = Join-Path $root "outputs\installer-test-$Variant"
+$target = Join-Path $root "outputs\installer-test-v0.1.1-$Variant"
 $exe = Join-Path $target 'Uninstall.exe'
 if (-not (Test-Path -LiteralPath $exe)) { throw 'Test installation missing' }
 $marker = Join-Path $target 'user-file-preservation-test.txt'
