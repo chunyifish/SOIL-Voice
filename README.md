@@ -12,6 +12,27 @@ Windows 10/11 x64 個人使用原型。選擇麥克風及目標語言，就能�
 
 ## 下載與快速開始（Windows 10/11 x64 免安裝）
 
+### 單檔免安裝版（v0.1.2）
+
+擇一下載，雙擊即可開啟。程式會自動解壓到暫存資料夾，正常關閉後清理。個人設定及選擇記住的金鑰仍依原本的 Windows 帳戶設定保存。單檔版未簽章，首次啟動需等候解壓縮。
+
+- [本機版單檔 EXE](https://github.com/chunyifish/SOIL-Voice/releases/download/soil-voice-v0.1.2/SOIL-Voice-Local-Portable-v0.1.2.exe)｜[SHA-256](https://github.com/chunyifish/SOIL-Voice/releases/download/soil-voice-v0.1.2/SOIL-Voice-Local-Portable-v0.1.2.exe.sha256)
+- [雲端版單檔 EXE](https://github.com/chunyifish/SOIL-Voice/releases/download/soil-voice-v0.1.2/SOIL-Voice-Cloud-Portable-v0.1.2.exe)｜[SHA-256](https://github.com/chunyifish/SOIL-Voice/releases/download/soil-voice-v0.1.2/SOIL-Voice-Cloud-Portable-v0.1.2.exe.sha256)
+
+<details>
+<summary>從官方 ZIP 重建單檔版</summary>
+
+在 Windows 上使用 Python 3.11 以上版本和 NSIS 3（將 makensis 加入 PATH），從專案根目錄執行以下指令。腳本會先核對 v0.1.2 發行 ZIP 的 SHA-256。
+
+```powershell
+python scripts/portable.py SOIL-Voice-Windows-x64-v0.1.2.zip app/soil-voice.ico outputs/single
+python scripts/portable.py SOIL-Voice-Cloud-Windows-x64-v0.1.2.zip app/soil-voice.ico outputs/single
+```
+
+</details>
+
+### ZIP 免安裝版（完整解壓縮後使用）
+
 本專案提供兩種 Windows 免安裝版本，**都不需要安裝 Node.js、Git 或開啟終端機**，請依需求擇一下載：
 
 | 版本 | 直接下載 ZIP | Release 頁面 | 解壓後開啟 | 適合對象與連線方式 |
@@ -19,7 +40,7 @@ Windows 10/11 x64 個人使用原型。選擇麥克風及目標語言，就能�
 | **SOIL Voice 雲端版 v0.1.2（推薦）** | [下載雲端版 ZIP](https://github.com/chunyifish/SOIL-Voice/releases/download/soil-voice-v0.1.2/SOIL-Voice-Cloud-Windows-x64-v0.1.2.zip) | [雲端版說明頁](https://github.com/chunyifish/SOIL-Voice/releases/tag/soil-voice-v0.1.2) | `SOIL-Voice-Cloud.exe` | **教室有線網路／穩定開課首選**。內建「一鍵建立雲端教室」精靈（免費 Cloudflare Workers + Durable Objects，WSS 443 秒開 QR Code），換電腦直接填教室網址與密碼即可 |
 | **SOIL Voice 本機版 v0.1.2** | [下載本機版 ZIP](https://github.com/chunyifish/SOIL-Voice/releases/download/soil-voice-v0.1.2/SOIL-Voice-Windows-x64-v0.1.2.zip) | [本機版說明頁](https://github.com/chunyifish/SOIL-Voice/releases/tag/soil-voice-v0.1.2) | `SOIL-Voice.exe` | **不想註冊 Cloudflare 時使用**。免部署，開箱即透過臨時通道（Cloudflare Quick Tunnel＋`localhost.run` 備援）產生 QR Code |
 
-> **下載與安裝共通步驟**：下載對應 ZIP → 按右鍵選「**解壓縮全部**」（請保留所有子資料夾）→ 雙擊 `.exe` 執行。若 Windows SmartScreen 首次開啟跳出未簽章提示，點「**其他資訊 → 仍要執行**」即可。兩版皆需自備 [Google AI Studio Gemini API 金鑰](https://aistudio.google.com/api-keys)（使用翻譯可能產生費用）。
+> **ZIP 使用步驟**：下載對應 ZIP → 按右鍵選「**解壓縮全部**」（請保留所有子資料夾）→ 雙擊 `.exe` 執行。兩版皆需自備 [Google AI Studio Gemini API 金鑰](https://aistudio.google.com/api-keys)（使用翻譯可能產生費用）。
 
 也可下載[本機版安裝程式](https://github.com/chunyifish/SOIL-Voice/releases/download/soil-voice-v0.1.2/SOIL-Voice-Local-Setup-v0.1.2.exe) 或 [雲端版安裝程式](https://github.com/chunyifish/SOIL-Voice/releases/download/soil-voice-v0.1.2/SOIL-Voice-Cloud-Setup-v0.1.2.exe)。
 
