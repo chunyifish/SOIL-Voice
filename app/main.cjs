@@ -229,6 +229,7 @@ function startTranslation({ key, language, terms = '', remember = false, fast = 
 app.whenReady().then(async () => {
   view = new BrowserWindow({
     show: false,
+    icon: path.join(__dirname, 'soil-voice.ico'),
     width: 860,
     height: 500,
     minWidth: 440,

@@ -2,12 +2,20 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const source = fileURLToPath(new URL('.', import.meta.url))
-const target = source + '../outputs/Windows-x64-cloud/'
+const target = source + '../outputs/SOIL-Voice-Cloud-Windows-x64-logo-v2/'
 mkdirSync(target + 'transfer', { recursive: true })
-cpSync(source + 'README.md', target + 'README.md')
+function copyGuide(file) {
+  const updated = readFileSync(source + file, 'utf8')
+    .replaceAll('MicInterpreterCloud.exe', 'SOIL-Voice-Cloud.exe')
+    .replaceAll('麥克風即時翻譯', 'SOIL Voice')
+    .replaceAll('MicInterpreter-Cloud-Windows-x64.zip', '舊版 MicInterpreter-Cloud-Windows-x64.zip')
+    .replaceAll('<main>', '<main><aside>本包為 SOIL Voice。部分截圖顯示更名前的舊版，請執行本包中的 SOIL-Voice-Cloud.exe。</aside>')
+  writeFileSync(target + file, updated)
+}
+copyGuide('README.md')
 cpSync(source + 'guide-images', target + 'guide-images', { recursive: true })
 for (const guide of ['01_自己的電腦換機.html', '02_其他老師首次安裝.html']) {
-  cpSync(source + guide, target + guide)
+  copyGuide(guide)
 }
 // Only public deployment inputs. Never copy Wrangler state or teacher settings.
 const setup = target + 'cloud-setup/'

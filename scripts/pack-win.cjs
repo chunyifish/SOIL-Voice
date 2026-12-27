@@ -8,13 +8,13 @@ const FORBIDDEN_PATTERNS = [/\.dpapi($|\.)/i, /\.micteacher$/i, /^\.env($|\.)/i,
 
 const root = path.resolve(__dirname, '..')
 const outputsDir = path.join(root, 'outputs')
-const portableDir = path.join(outputsDir, 'Windows-x64')
+const portableDir = path.join(outputsDir, 'SOIL-Voice-Windows-x64-logo-v2')
 const cacheDir = path.join(outputsDir, '.cache')
 const cloudflaredCache = path.join(cacheDir, 'cloudflared.exe')
 const stageAppDir = path.join(outputsDir, '.stage-app')
 const stageZipDir = path.join(outputsDir, '.stage-zip')
-const stagedPortableDir = path.join(stageZipDir, 'MicInterpreter')
-const zipPath = path.join(outputsDir, 'MicInterpreter-Windows-x64.zip')
+const stagedPortableDir = path.join(stageZipDir, 'SOIL-Voice')
+const zipPath = path.join(outputsDir, 'SOIL-Voice-Windows-x64-logo-v2.zip')
 const shaPath = `${zipPath}.sha256`
 
 function sha256(filePath) {
@@ -103,9 +103,15 @@ function stageProductionDependencies(rootPkg, destRoot) {
 
 function createZipArchive() {
   fs.rmSync(zipPath, { force: true })
-  execFileSync('tar.exe', ['-a', '-c', '-f', zipPath, '-C', stageZipDir, 'MicInterpreter'], {
+  execFileSync('tar.exe', ['-a', '-c', '-f', zipPath, '-C', stageZipDir, 'SOIL-Voice'], {
     stdio: 'inherit',
   })
+}
+
+function applyWindowsIcon(executable) {
+  const editor = process.env.SOIL_VOICE_RCEDIT
+  if (!editor || !fs.existsSync(editor)) throw new Error('Set SOIL_VOICE_RCEDIT to a Windows rcedit.exe path')
+  execFileSync(editor, [executable, '--set-icon', path.join(root, 'app', 'soil-voice.ico')], { stdio: 'inherit' })
 }
 
 async function main() {
@@ -141,14 +147,17 @@ async function main() {
 
   fs.mkdirSync(stageZipDir, { recursive: true })
   fs.cpSync(electronDist, stagedPortableDir, { recursive: true })
-  fs.renameSync(path.join(stagedPortableDir, 'electron.exe'), path.join(stagedPortableDir, 'MicInterpreter.exe'))
+  fs.renameSync(path.join(stagedPortableDir, 'electron.exe'), path.join(stagedPortableDir, 'SOIL-Voice.exe'))
+  applyWindowsIcon(path.join(stagedPortableDir, 'SOIL-Voice.exe'))
   fs.rmSync(path.join(stagedPortableDir, 'resources', 'default_app.asar'), { force: true })
 
   const appAsarPath = path.join(stagedPortableDir, 'resources', 'app.asar')
   await asar.createPackage(stageAppDir, appAsarPath)
   fs.copyFileSync(cloudflaredPath, path.join(stagedPortableDir, 'resources', 'cloudflared.exe'))
+  fs.writeFileSync(path.join(stagedPortableDir, '使用說明.txt'),
+    'SOIL Voice 本機版\r\n請完整解壓縮後執行 SOIL-Voice.exe。\r\n選擇麥克風與目標語言，輸入 Gemini 金鑰後開始翻譯。\r\n此版本沿用同一 Windows 帳戶的原 MicInterpreter 設定。\r\n')
 
-  console.log('Creating MicInterpreter-Windows-x64.zip...')
+  console.log('Creating SOIL Voice portable ZIP...')
   createZipArchive()
 
   fs.rmSync(portableDir, { recursive: true, force: true })
@@ -167,7 +176,7 @@ async function main() {
   console.log(`ZIP SHA256:      ${zipHash}`)
 }
 
-module.exports = { stageProductionDependencies, assertCleanTree }
+module.exports = { stageProductionDependencies, assertCleanTree, applyWindowsIcon }
 
 if (require.main === module) {
   main().catch((error) => {

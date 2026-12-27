@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>第一次使用，建立自己的雲端教室｜麥克風即時翻譯雲端版</title>
+<title>第一次使用，建立自己的雲端教室｜SOIL Voice 雲端版</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#193748;background:#f3f7f6;font:17px/1.8 "Microsoft JhengHei",sans-serif}main{max-width:850px;margin:3vw auto;background:white;padding:clamp(20px,6vw,64px);border-top:6px solid #08766d;overflow-wrap:anywhere}
 header{font-size:14px;letter-spacing:.12em;color:#08766d;font-weight:bold}h1{font-size:clamp(26px,5vw,38px);margin:.25em 0;line-height:1.4}h2{font-size:23px;margin:1.6em 0 .5em;border-top:1px solid #cfdedc;padding-top:.8em}h3{font-size:18px;margin:1.4em 0 .4em;color:#096b62}p,ol,ul{margin:.5em 0}ol,ul{padding-left:1.55em}li{margin:.45em 0}li::marker,b,a{color:#00675e}a{text-underline-offset:4px}aside{background:#e8f6f1;padding:14px 18px;border-radius:6px;margin:1em 0}aside.warn{background:#fff3dc;color:#744007}code,pre{font: .92em/1.6 Consolas,monospace}code{background:#eef3f5;padding:.12em .24em}pre{background:#132f40;color:white;padding:16px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:6px}footer{border-top:1px solid #cfdedc;padding-top:16px;margin-top:36px;font-size:15px}
@@ -8,14 +8,14 @@ header{font-size:14px;letter-spacing:.12em;color:#08766d;font-weight:bold}h1{fon
 figure{margin:1.25em 0;break-inside:avoid}figure img{display:block;width:100%;height:auto;border:1px solid #dce6e4;border-radius:8px;cursor:zoom-in}figcaption{margin-top:.45em;font-size:15px;line-height:1.6;color:#365561}figure a:focus-visible{display:block;outline:3px solid #08766d}@media print{figure img{max-height:14cm;object-fit:contain}.zoom{display:none}}
 .account{margin:1em auto 1.5em}.account a{display:block;position:relative;border:1px solid #cbdcd9;border-radius:9px}.account i{position:absolute;border:2px solid #d14a17;border-radius:6px;pointer-events:none}.account img{max-height:none;border:0} @media(max-width:520px){.account i{border-width:1px}} @media print{.account{width:80%}.account img{max-height:none}figcaption{font-size:10pt}}
 </style>
-<main><header>麥克風即時翻譯　／　雲端版　　02　·　WINDOWS</header><h1>第一次使用，建立自己的雲端教室</h1>
+<main><header>SOIL Voice　／　雲端版　　02　·　WINDOWS</header><h1>第一次使用，建立自己的雲端教室</h1>
 <p>從同事收到程式後，先決定學生要怎麼看、怎麼聽。每位老師都能用自己的免費 Cloudflare 帳戶建立獨立教室，彼此開課不會互相干擾，全程<b>不需要安裝 Node.js，也不需要開 PowerShell 或輸入指令</b>。</p>
 <aside><b>只在電腦或投影幕顯示字幕</b>　完成<a href="#desktop">第 1 步</a>即可，只需自己的 Gemini API 金鑰。<br><b>學生要用手機掃碼看字幕、戴耳機聽譯音</b>　再做<a href="#cloud">第 2 至 4 步</a>，使用程式內建的「一鍵建立雲端教室」精靈，點滑鼠約 2 分鐘即可完成（只需做一次）。</aside>
 <p>如果你已經建立好自己的雲端教室，只是要換另一台電腦上課，請改看 <a href="01_自己的電腦換機.html">自己的電腦換機</a>，直接輸入教室網址與教師密碼即可。</p>
 
 <h2 id="desktop">1　解壓縮程式，先試電腦字幕</h2>
-<p>在 Windows 10／11 64 位元電腦上，對下載的壓縮檔按右鍵選「<b>解壓縮全部</b>」，打開 <code>Windows-x64-cloud</code> 資料夾，雙擊 <code>MicInterpreterCloud.exe</code>（首次開啟若 Windows SmartScreen 顯示未簽章提示，點「其他資訊 → 仍要執行」即可）。</p>
-<figure><a href="guide-images/cloud-home.png" target="_blank" rel="noopener" aria-label="放大圖 1"><img src="guide-images/cloud-home.png" alt="開啟 MicInterpreterCloud.exe 後的主畫面：左側為翻譯與 Gemini 金鑰設定，右側為雲端手機口譯與一鍵建立精靈入口。"></a><figcaption><b>圖 1</b>　開啟 <code>MicInterpreterCloud.exe</code> 後的主畫面。左側設定麥克風與 Gemini 金鑰，右側設定雲端手機口譯。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<p>在 Windows 10／11 64 位元電腦上，對下載的壓縮檔按右鍵選「<b>解壓縮全部</b>」，打開 <code>SOIL-Voice-Cloud-Windows-x64-logo-v2</code> 資料夾，雙擊 <code>SOIL-Voice-Cloud.exe</code>（首次開啟若 Windows SmartScreen 顯示未簽章提示，點「其他資訊 → 仍要執行」即可）。</p>
+<figure><a href="guide-images/cloud-home.png" target="_blank" rel="noopener" aria-label="放大圖 1"><img src="guide-images/cloud-home.png" alt="開啟 SOIL-Voice-Cloud.exe 後的主畫面：左側為翻譯與 Gemini 金鑰設定，右側為雲端手機口譯與一鍵建立精靈入口。"></a><figcaption><b>圖 1</b>　開啟 <code>SOIL-Voice-Cloud.exe</code> 後的主畫面。左側設定麥克風與 Gemini 金鑰，右側設定雲端手機口譯。<span class="zoom">　·　點圖放大</span></figcaption></figure>
 
 <h3>取得自己的 Gemini API 金鑰</h3>
 <p>開啟 <a href="https://aistudio.google.com/api-keys">Google AI Studio 的 API Keys 頁面</a>，使用自己的 Google 帳戶登入。已有可用的 Gemini 金鑰可直接跳到<a href="#paste-key">電腦設定</a>。建立金鑰前請確認專案權限並查閱<a href="https://ai.google.dev/gemini-api/docs/pricing">用量與費用</a>。</p>
@@ -25,7 +25,7 @@ figure{margin:1.25em 0;break-inside:avoid}figure img{display:block;width:100%;he
 
 <h3 id="paste-key">測試電腦字幕</h3>
 <ol>
-<li>回到 <code>MicInterpreterCloud.exe</code>，在左側選好「麥克風來源」與「翻譯成」（例如英文），貼上剛複製的 <b>Gemini API 金鑰</b>。只在自己的個人電腦勾選「記住 Gemini 金鑰」。</li>
+<li>回到 <code>SOIL-Voice-Cloud.exe</code>，在左側選好「麥克風來源」與「翻譯成」（例如英文），貼上剛複製的 <b>Gemini API 金鑰</b>。只在自己的個人電腦勾選「記住 Gemini 金鑰」。</li>
 <li>按「<b>開始翻譯</b>」並允許麥克風權限，試說一句話，螢幕下方應會浮出翻譯字幕。教室電腦預設保持靜音。</li>
 </ol>
 <aside class="warn">若只想先測試手機 QR Code，可先略過 Gemini 金鑰與收音測試，直接往下做第 2、3 步建立雲端教室。Cloudflare 負責開手機教室，Gemini 負責語音翻譯，兩者分開運作。</aside>
@@ -37,7 +37,7 @@ figure{margin:1.25em 0;break-inside:avoid}figure img{display:block;width:100%;he
 
 <h2>3　用程式內建精靈，一鍵建立雲端教室</h2>
 <ol>
-<li>在 <code>MicInterpreterCloud.exe</code> 右側「雲端手機口譯」最下方，點藍色連結「<b>首次使用？一鍵建立我的雲端教室</b>」，會跳出精靈視窗。</li>
+<li>在 <code>SOIL-Voice-Cloud.exe</code> 右側「雲端手機口譯」最下方，點藍色連結「<b>首次使用？一鍵建立我的雲端教室</b>」，會跳出精靈視窗。</li>
 <li>點精靈裡的「<b>開啟 Cloudflare API Token 頁面 ↗</b>」（瀏覽器若要求登入，請登入剛才的 Cloudflare 帳戶）。</li>
 </ol>
 <figure style="max-width:560px;margin-inline:auto"><a href="guide-images/wizard-open.png" target="_blank" rel="noopener" aria-label="放大圖 7"><img src="guide-images/wizard-open.png" alt="一鍵建立我的雲端教室精靈視窗。"></a><figcaption><b>圖 7</b>　點右側藍色連結後會開啟精靈，先按「開啟 Cloudflare API Token 頁面 ↗」。<span class="zoom">　·　點圖放大</span></figcaption></figure>
@@ -73,7 +73,7 @@ figure{margin:1.25em 0;break-inside:avoid}figure img{display:block;width:100%;he
 <figure><a href="guide-images/cf-token-continue.png" target="_blank" rel="noopener" aria-label="放大圖 12"><img src="guide-images/cf-token-continue.png" alt="頁面底部的 Token expiration 與 Continue to summary 按鈕。"></a><figcaption><b>圖 12</b>　建議選 <b>7 days</b> 過期，點右下角 <b>Continue to summary</b> → <b>Create token</b> 並複製 Token。<span class="zoom">　·　點圖放大</span></figcaption></figure>
 
 <ol start="8">
-<li>切回 <code>MicInterpreterCloud.exe</code> 的精靈視窗：
+<li>切回 <code>SOIL-Voice-Cloud.exe</code> 的精靈視窗：
   <ul>
     <li>把剛複製的 Token 貼進「<b>Cloudflare API Token</b>」（此 Token 只用於這幾秒鐘的部署，程式不會保存）。</li>
     <li>在「<b>設定教師密碼</b>」自訂一組你自己記得的密碼（<b>8 字元以上英數或符號，不可含空白</b>，例如 <code>MyClass-2026!</code>）。日後在任何電腦都用這組密碼開課，請妥善記住。</li>
@@ -112,7 +112,7 @@ figure{margin:1.25em 0;break-inside:avoid}figure img{display:block;width:100%;he
 <p>官方參考　<a href="https://dash.cloudflare.com/profile/api-tokens">Cloudflare API Tokens</a>　·　<a href="https://ai.google.dev/gemini-api/docs/api-key">Gemini API 金鑰</a>　·　<a href="README.md">開發與進階說明</a></p>
 <footer>2026 年 12 月 15 日　·　可用 Ctrl + P 列印或另存 PDF</footer></main>
 <script>
-const rawBase = 'https://raw.githubusercontent.com/chunyifish/MicInterpreter/main/cloud/';
+const rawBase = 'https://raw.githubusercontent.com/chunyifish/SOIL-Voice/main/cloud/';
 for (const img of document.querySelectorAll('img[src^="guide-images/"]')) {
   const fix = () => {
     if (img.dataset.fallback) return;

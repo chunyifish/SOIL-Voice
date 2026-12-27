@@ -72,7 +72,7 @@ if (!process.versions.electron) {
     throw new Error('timeout: ' + reason)
   }
 
-  require(path.resolve(__dirname, '../outputs/Windows-x64-cloud/resources/app.asar/app/main.cjs'))
+  require(process.env.SOIL_VOICE_TEST_MAIN || path.resolve(__dirname, '../outputs/SOIL-Voice-Cloud-Windows-x64-logo-v2/resources/app.asar/app/main.cjs'))
 
   app.whenReady().then(async () => {
     let teacher
@@ -82,6 +82,7 @@ if (!process.versions.electron) {
     }, 'teacher window')
     const run = (code) => teacher.webContents.executeJavaScript(code)
     await until(() => run("Boolean(document.getElementById('cloud-origin')) && !document.getElementById('cloud-remember').disabled"), 'cloud UI ready')
+    assert.equal(await run("document.querySelector('h1 img').complete && document.querySelector('h1 img').naturalWidth > 0"), true, 'SOIL Voice logo must load')
 
     if (reopen) {
       assert.equal(await run("document.getElementById('cloud-origin').value"), origin)

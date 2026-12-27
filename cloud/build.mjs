@@ -1,6 +1,6 @@
 import { createPackage } from '@electron/asar'
 import { cpSync, readFileSync, writeFileSync, mkdirSync, renameSync, existsSync, mkdtempSync, appendFileSync } from 'node:fs'
-import { stageProductionDependencies, assertCleanTree } from '../scripts/pack-win.cjs'
+import { stageProductionDependencies, assertCleanTree, applyWindowsIcon } from '../scripts/pack-win.cjs'
 import { fileURLToPath } from 'node:url'
 process.chdir(fileURLToPath(new URL('.', import.meta.url)))
 
@@ -21,7 +21,7 @@ pkg.name = 'mic-interpreter-cloud'
 pkg.productName = '麥克風即時翻譯雲端版'
 writeFileSync(stage + '/package.json', JSON.stringify(pkg))
 
-edit(app + 'index.html', /麥克風即時翻譯/g, '麥克風即時翻譯 · 雲端版')
+edit(app + 'index.html', /SOIL Voice/g, 'SOIL Voice · 雲端版')
 edit(
   app + 'index.html',
   '<script defer src="renderer.js"></script>',
@@ -222,12 +222,13 @@ if (!bundledWorker.includes('INLINE_ASSETS') || bundledWorker.includes('env.ASSE
 }
 writeFileSync(app + 'worker-bundle.mjs', bundledWorker)
 
-const target = '../outputs/Windows-x64-cloud'
+const target = '../outputs/SOIL-Voice-Cloud-Windows-x64-logo-v2'
 if (!existsSync(target)) {
   cpSync('../node_modules/electron/dist', target, { recursive: true, filter: path => !path.endsWith('default_app.asar') })
-  renameSync(target + '/electron.exe', target + '/MicInterpreterCloud.exe')
+  renameSync(target + '/electron.exe', target + '/SOIL-Voice-Cloud.exe')
 }
+applyWindowsIcon(target + '/SOIL-Voice-Cloud.exe')
 assertCleanTree(stage)
 await createPackage(stage, target + '/resources/app.asar')
 await import('./install-transfer.mjs')
-console.log(target + '/MicInterpreterCloud.exe')
+console.log(target + '/SOIL-Voice-Cloud.exe')

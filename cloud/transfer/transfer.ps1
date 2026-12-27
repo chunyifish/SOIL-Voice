@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 
 function Invoke-TeacherCrypto([string]$Action, [string]$Password, [string]$Value) {
     $start = New-Object System.Diagnostics.ProcessStartInfo
-    $start.FileName = Join-Path $PSScriptRoot '..\MicInterpreterCloud.exe'
+    $start.FileName = Join-Path $PSScriptRoot '..\SOIL-Voice-Cloud.exe'
     $start.Arguments = '"' + (Join-Path $PSScriptRoot 'transfer.cjs') + '"'
     $start.UseShellExecute = $false
     $start.CreateNoWindow = $true

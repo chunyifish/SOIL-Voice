@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="zh-Hant-TW"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>在另一台電腦使用自己的雲端教室｜麥克風即時翻譯雲端版</title>
+<title>在另一台電腦使用自己的雲端教室｜SOIL Voice 雲端版</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#193748;background:#f3f7f6;font:17px/1.8 "Microsoft JhengHei",sans-serif}main{max-width:850px;margin:3vw auto;background:white;padding:clamp(20px,6vw,64px);border-top:6px solid #08766d;overflow-wrap:anywhere}
 header{font-size:14px;letter-spacing:.12em;color:#08766d;font-weight:bold}h1{font-size:clamp(26px,5vw,38px);margin:.25em 0;line-height:1.4}h2{font-size:23px;margin:1.6em 0 .5em;border-top:1px solid #cfdedc;padding-top:.8em}h3{font-size:18px;margin:1.4em 0 .4em;color:#096b62}p,ol,ul{margin:.5em 0}ol,ul{padding-left:1.55em}li{margin:.45em 0}li::marker,b,a{color:#00675e}a{text-underline-offset:4px}aside{background:#e8f6f1;padding:14px 18px;border-radius:6px;margin:1em 0}aside.warn{background:#fff3dc;color:#744007}code,pre{font: .92em/1.6 Consolas,monospace}code{background:#eef3f5;padding:.12em .24em}details{margin-top:1.6em;padding:14px 18px;border:1px solid #cfdedc;border-radius:6px;background:#f9fbfb}summary{cursor:pointer;font-weight:bold;color:#00675e}footer{border-top:1px solid #cfdedc;padding-top:16px;margin-top:36px;font-size:15px}
 @media print{body,main{background:white;font-size:10.5pt;margin:0;padding:0}main{border:0}h2,h3{break-after:avoid}li,aside{break-inside:avoid}aside{border:1px solid #aaa}}
 figure{margin:1.25em 0;break-inside:avoid}figure img{display:block;width:100%;height:auto;border:1px solid #dce6e4;border-radius:8px;cursor:zoom-in}figcaption{margin-top:.45em;font-size:15px;line-height:1.6;color:#365561}figure a:focus-visible{display:block;outline:3px solid #08766d}@media print{figure img{max-height:14cm;object-fit:contain}.zoom{display:none}}
 </style>
-<main><header>麥克風即時翻譯　／　雲端版　　01　·　WINDOWS</header><h1>在另一台電腦使用自己的雲端教室</h1>
+<main><header>SOIL Voice　／　雲端版　　01　·　WINDOWS</header><h1>在另一台電腦使用自己的雲端教室</h1>
 <p>如果你已經建立好自己的雲端教室，現在要換到另一台 Windows 電腦（自己的筆電或教室電腦）上課，<b>不需要匯出移轉檔、不需要裝 Node.js、也不需要登入 Cloudflare</b>，照下面兩步直接輸入網址與密碼就能開課。</p>
-<aside><b>你只需要準備兩樣資訊</b><br>1. 你的雲端教室網址（例如 <code>https://mic-interpreter-cloud.你的子網域.workers.dev</code>）<br>2. 你當初設定的<b>教師密碼</b><br>程式本身可從 <a href="https://github.com/chunyifish/MicInterpreter/releases/tag/cloud-v0.1.0">GitHub Releases</a> 下載乾淨的 <code>MicInterpreter-Cloud-Windows-x64.zip</code>，或直接拷貝乾淨的 <code>Windows-x64-cloud</code> 資料夾。</aside>
+<aside><b>你只需要準備兩樣資訊</b><br>1. 你的雲端教室網址（例如 <code>https://mic-interpreter-cloud.你的子網域.workers.dev</code>）<br>2. 你當初設定的<b>教師密碼</b><br>程式本身可從 <a href="https://github.com/chunyifish/SOIL-Voice/releases/tag/soil-voice-v0.1.0">GitHub Releases</a> 下載乾淨的 <code>SOIL-Voice-Cloud-Windows-x64-logo-v2.zip</code>，或直接拷貝乾淨的 <code>SOIL-Voice-Cloud-Windows-x64-logo-v2</code> 資料夾。</aside>
 <p>如果還沒有自己的雲端教室，請先看 <a href="02_其他老師首次安裝.html">02 其他老師首次安裝</a>，用程式內建精靈約 2 分鐘即可建好。</p>
 
 <h2>1　在新電腦輸入教室網址與教師密碼</h2>
 <ol>
-<li>將 <code>MicInterpreter-Cloud-Windows-x64.zip</code> 按右鍵「解壓縮全部」，雙擊開啟 <code>MicInterpreterCloud.exe</code>。</li>
+<li>將 <code>SOIL-Voice-Cloud-Windows-x64-logo-v2.zip</code> 按右鍵「解壓縮全部」，雙擊開啟 <code>SOIL-Voice-Cloud.exe</code>。</li>
 <li>在右側「<b>雲端手機口譯</b>」填入你的<b>教室網址</b>與<b>教師密碼</b>：
   <ul>
     <li><b>自己的個人電腦</b>：勾選「<b>記住教室設定</b>」，連線成功後會以目前 Windows 帳戶加密保存，下次密碼留空即可直接開課。</li>
@@ -23,7 +23,7 @@ figure{margin:1.25em 0;break-inside:avoid}figure img{display:block;width:100%;he
 </li>
 <li>按「<b>開啟手機口譯</b>」，約 1 秒就會顯示 QR Code！</li>
 </ol>
-<figure><a href="guide-images/cloud-home.png" target="_blank" rel="noopener" aria-label="放大圖 1"><img src="guide-images/cloud-home.png" alt="在右側輸入教室網址與教師密碼，依電腦性質決定是否勾選記住教室設定。"></a><figcaption><b>圖 1</b>　在新電腦打開 <code>MicInterpreterCloud.exe</code>，右側直接填入教室網址與教師密碼即可。<span class="zoom">　·　點圖放大</span></figcaption></figure>
+<figure><a href="guide-images/cloud-home.png" target="_blank" rel="noopener" aria-label="放大圖 1"><img src="guide-images/cloud-home.png" alt="在右側輸入教室網址與教師密碼，依電腦性質決定是否勾選記住教室設定。"></a><figcaption><b>圖 1</b>　在新電腦打開 <code>SOIL-Voice-Cloud.exe</code>，右側直接填入教室網址與教師密碼即可。<span class="zoom">　·　點圖放大</span></figcaption></figure>
 
 <figure><a href="guide-images/cloud-saved.png" target="_blank" rel="noopener" aria-label="放大圖 2"><img src="guide-images/cloud-saved.png" alt="勾選記住並連線成功後，下次開啟程式密碼欄可留空直接使用。"></a><figcaption><b>圖 2</b>　個人電腦勾選「記住教室設定」後，下次重開程式留空密碼即可一鍵開課（圖中網址為示意）。<span class="zoom">　·　點圖放大</span></figcaption></figure>
 
@@ -55,7 +55,7 @@ figure{margin:1.25em 0;break-inside:avoid}figure img{display:block;width:100%;he
 
 <footer>2026 年 12 月 15 日　·　可用 Ctrl + P 列印或另存 PDF</footer></main>
 <script>
-const rawBase = 'https://raw.githubusercontent.com/chunyifish/MicInterpreter/main/cloud/';
+const rawBase = 'https://raw.githubusercontent.com/chunyifish/SOIL-Voice/main/cloud/';
 for (const img of document.querySelectorAll('img[src^="guide-images/"]')) {
   const fix = () => {
     if (img.dataset.fallback) return;
