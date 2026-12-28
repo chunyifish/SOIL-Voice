@@ -48,7 +48,7 @@ figure{margin:1.25em 0;break-inside:avoid}figure img{display:block;width:100%;he
 <figure><a href="guide-images/cf-token-create.png" target="_blank" rel="noopener" aria-label="放大圖 8"><img src="guide-images/cf-token-create.png" alt="Cloudflare API tokens 頁面右上角的 + Create token 按鈕。"></a><figcaption><b>圖 8</b>　點右上角藍色的 <b>+ Create token</b>。<span class="zoom">　·　點圖放大</span></figcaption></figure>
 
 <ol start="4">
-<li>最上方 <b>Token name</b> 隨意填個名字（例如 <code>mic-interpreter-cloud</code>），接著在下方 <b>Policies</b> 清單點一下 <b>&lt;/&gt; Edit Cloudflare Workers</b>。</li>
+<li>最上方 <b>Token name</b> 隨意填個名字（例如 <code>soil-voice-cloud</code>），接著在下方 <b>Policies</b> 清單點一下 <b>&lt;/&gt; Edit Cloudflare Workers</b>。</li>
 </ol>
 <figure><a href="guide-images/cf-token-template.png" target="_blank" rel="noopener" aria-label="放大圖 9"><img src="guide-images/cf-token-template.png" alt="在 Policies 清單中點選 Edit Cloudflare Workers。"></a><figcaption><b>圖 9</b>　在 Policies 清單點選 <b>&lt;/&gt; Edit Cloudflare Workers</b>。<span class="zoom">　·　點圖放大</span></figcaption></figure>
 
@@ -78,7 +78,7 @@ figure{margin:1.25em 0;break-inside:avoid}figure img{display:block;width:100%;he
     <li>把剛複製的 Token 貼進「<b>Cloudflare API Token</b>」（此 Token 只用於這幾秒鐘的部署，程式不會保存）。</li>
     <li>在「<b>設定教師密碼</b>」自訂一組你自己記得的密碼（<b>8 字元以上英數或符號，不可含空白</b>，例如 <code>MyClass-2026!</code>）。日後在任何電腦都用這組密碼開課，請妥善記住。</li>
     <li>若是自己的電腦，保留勾選「部署完成後記住在此電腦」；若是公用電腦請取消勾選。</li>
-    <li>按綠色按鈕「<b>一鍵建立雲端教室</b>」，約 5 秒就會顯示綠色的「<b>建立完成！</b>」與你的專屬教室網址。</li>
+    <li>按綠色按鈕「<b>一鍵建立雲端教室</b>」，約 5 秒就會顯示綠色的「<b>建立完成！</b>」與你的專屬教室網址（首次使用的帳戶會自動建立 <code>soil-voice-xxxxxxxx.workers.dev</code> 隨機子網域，完整網址如 <code>https://mic-interpreter-cloud.soil-voice-xxxxxxxx.workers.dev</code>；Worker 名稱保留 <code>mic-interpreter-cloud</code> 以相容既有教室）。</li>
   </ul>
 </li>
 </ol>

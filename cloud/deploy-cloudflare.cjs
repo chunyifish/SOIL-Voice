@@ -44,7 +44,7 @@ async function ensureSubdomain(fetchImpl, apiBase, token, accountId, onProgress)
   }
   onProgress?.('正在為首次使用的帳戶建立 workers.dev 子網域…')
   for (let attempt = 0; attempt < 3; attempt += 1) {
-    const candidate = 'mic-class-' + randomBytes(4).toString('hex')
+    const candidate = 'soil-voice-' + randomBytes(4).toString('hex')
     const created = await cfRequest(fetchImpl, apiBase, token, 'PUT', `/accounts/${accountId}/workers/subdomain`, {
       body: { subdomain: candidate },
     })

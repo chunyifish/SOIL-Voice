@@ -81,6 +81,7 @@ test('one-click Cloudflare deployer (first deploy, re-deploy, auth error)', asyn
     password: 'MyClass-2026!',
     fetchImpl: mockFetch,
   })
+  assert.match(createdSubdomain, /^soil-voice-[0-9a-f]{8}$/)
   assert.equal(first.origin, `https://mic-interpreter-cloud.${createdSubdomain}.workers.dev`)
   assert.equal(first.updated, false)
   assert.deepEqual(lastMetadata.migrations, { new_tag: 'v1', new_sqlite_classes: ['Classroom'] })
