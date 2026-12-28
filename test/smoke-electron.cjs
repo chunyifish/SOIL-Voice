@@ -59,6 +59,14 @@ global.fetch = async (url, options) => {
   previewRequests.push(input)
   return Response.json({ candidates: [{ content: { parts: [{ text: 'Let us begin the lesson.' }] } }] })
 }
+async function waitForSocketLanguage(expected, timeoutMs = 5000) {
+  const deadline = Date.now() + timeoutMs
+  while (Date.now() < deadline) {
+    if (socket?.language === expected) return
+    await new Promise((resolve) => setTimeout(resolve, 10))
+  }
+  assert.equal(socket?.language, expected)
+}
 global.WebSocket = class extends EventEmitter {
   readyState = 1
   bufferedAmount = 0
@@ -393,7 +401,7 @@ app.whenReady().then(async () => {
   await waitFor(overlay, "!document.getElementById('target').textContent", 10)
   assert.equal(firstSocket.readyState, 3)
   assert.notEqual(socket, firstSocket)
-  assert.equal(socket.language, 'ja')
+  await waitForSocketLanguage('ja')
   assert.equal(socket.echoTargetLanguage, false)
   assert.match(socket.terms, /SOIL 保留英文/)
   firstSocket.emit('message', { data: JSON.stringify({
@@ -457,7 +465,7 @@ app.whenReady().then(async () => {
       menu.dispatchEvent(new Event('change'))
     })()`)
     await waitFor(window, "document.getElementById('status').textContent.includes('正在切換')")
-    assert.equal(socket.language, code)
+    await waitForSocketLanguage(code)
     socket.emit('message', { data: JSON.stringify({ setupComplete: {} }) })
     socket.emit('message', { data: JSON.stringify({ serverContent: {
       outputTranscription: { text: caption, finished: true },
@@ -521,7 +529,7 @@ app.whenReady().then(async () => {
     menu.dispatchEvent(new Event('change'))
   })()`)
   await waitFor(window, "document.getElementById('status').textContent.includes('正在切換')")
-  assert.equal(socket.language, 'ja')
+  await waitForSocketLanguage('ja')
   socket.emit('message', { data: JSON.stringify({ setupComplete: {} }) })
   await waitFor(overlay, "document.getElementById('target').textContent === 'こんにちは。'")
   assert.equal(english.readyState, 1)
