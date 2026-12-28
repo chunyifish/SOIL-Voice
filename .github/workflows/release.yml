@@ -18,6 +18,7 @@ permissions:
 jobs:
   build-windows:
     runs-on: windows-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
@@ -81,13 +82,16 @@ jobs:
         run: npm --prefix cloud run build
 
       - name: Verify packaged Cloud app.asar
+        timeout-minutes: 5
         shell: pwsh
         run: |
           $cloudAsar = (Resolve-Path "outputs/SOIL-Voice-Cloud-Windows-x64-$env:SOIL_TAG_VER/resources/app.asar").Path
           $env:SOIL_VOICE_TEST_ASAR = $cloudAsar
           $env:SOIL_VOICE_TEST_MAIN = "$cloudAsar/app/main.cjs"
           npm --prefix cloud test
-          npx electron cloud/test-ui.cjs
+          if ($LASTEXITCODE -ne 0) { throw "cloud test failed" }
+          node cloud/test-ui.cjs
+          if ($LASTEXITCODE -ne 0) { throw "cloud UI test failed" }
 
       - name: Archive Cloud Windows x64 portable ZIP and checksum
         shell: pwsh
