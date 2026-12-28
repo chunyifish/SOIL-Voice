@@ -10,6 +10,16 @@
 
 Windows 10/11 x64 個人使用原型。選擇麥克風及目標語言，就能在螢幕下方看該語言的浮動字幕。
 
+## 系統架構
+
+### 雲端版
+
+![SOIL Voice 雲端版即時口譯系統架構](docs/architecture-cloud.png)
+
+### 本機版
+
+![SOIL Voice 本機版即時口譯系統架構](docs/architecture-local.png)
+
 ## 下載與快速開始（Windows 10/11 x64 免安裝）
 
 ### 單檔免安裝版（v0.1.3）
