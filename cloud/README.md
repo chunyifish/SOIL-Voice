@@ -21,7 +21,7 @@
 
 **方式一（最方便，推薦）：直接在介面登入**
 1. 將乾淨的 `SOIL-Voice-Cloud-Windows-x64-v0.1.2` 資料夾帶到新電腦，開啟 `SOIL-Voice-Cloud.exe`。
-2. 在右側「雲端手機口譯」直接輸入你的 **教室網址**（例如 `https://mic-interpreter-cloud.soil-voice-xxxxxxxx.workers.dev`；首次由精靈建立時會自動產生 `soil-voice-xxxxxxxx.workers.dev` 子網域，Worker 名稱保留 `mic-interpreter-cloud` 以相容既有教室）與 **教師密碼**（即部署時設定的 `HOST_KEY`，8 字元以上英數或符號，不可含空白；若原本是 64 碼隨機金鑰，也可執行一次 `npx wrangler secret put HOST_KEY` 改成好記的密碼）。
+2. 在右側「雲端手機口譯」直接輸入你的 **教室網址**（例如 `https://soil-voice.class-xxxxxxxx.workers.dev`；新帳號由精靈部署時使用 Worker 名稱 `soil-voice` 與自動產生的 `class-xxxxxxxx` 子網域，若帳號已建有舊版 `mic-interpreter-cloud` 則會自動沿用原網址）與 **教師密碼**（即部署時設定的 `HOST_KEY`，8 字元以上英數或符號，不可含空白；若原本是 64 碼隨機金鑰，也可執行一次 `npx wrangler secret put HOST_KEY` 改成好記的密碼）。
 3. 若是自己的電腦，勾選「記住教室設定」，連線成功後會以目前 Windows 帳戶透過 DPAPI 加密保存，下次密碼留空即可直接開課；若是公用教室電腦，**不要勾選**，關閉程式就自動清除。
 
 **方式二（選用）：透過 `.micteacher` 加密檔移轉**

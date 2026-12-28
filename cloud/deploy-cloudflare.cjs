@@ -4,7 +4,8 @@ const path = require('node:path')
 const { validateKey } = require('./cloud-store.cjs')
 
 const API_BASE = 'https://api.cloudflare.com/client/v4'
-const SCRIPT_NAME = 'mic-interpreter-cloud'
+const SCRIPT_NAME = 'soil-voice'
+const LEGACY_SCRIPT_NAME = 'mic-interpreter-cloud'
 const COMPATIBILITY_DATE = '2026-12-15'
 
 function formatApiError(status, payload, fallback) {
@@ -44,7 +45,7 @@ async function ensureSubdomain(fetchImpl, apiBase, token, accountId, onProgress)
   }
   onProgress?.('正在為首次使用的帳戶建立 workers.dev 子網域…')
   for (let attempt = 0; attempt < 3; attempt += 1) {
-    const candidate = 'soil-voice-' + randomBytes(4).toString('hex')
+    const candidate = 'class-' + randomBytes(4).toString('hex')
     const created = await cfRequest(fetchImpl, apiBase, token, 'PUT', `/accounts/${accountId}/workers/subdomain`, {
       body: { subdomain: candidate },
     })
@@ -97,12 +98,28 @@ async function deployClassroom({
   const subdomain = await ensureSubdomain(fetchImpl, apiBase, cleanToken, accountId, onProgress)
 
   onProgress?.('3/4 正在部署雲端教室程式與 Durable Object…')
-  const settingsRes = await cfRequest(
-    fetchImpl, apiBase, cleanToken, 'GET', `/accounts/${accountId}/workers/scripts/${SCRIPT_NAME}/settings`,
-  )
-  const existingBindings = settingsRes.ok ? (settingsRes.payload?.result?.bindings || []) : []
+  const checkScriptSettings = async (name) => {
+    const res = await cfRequest(
+      fetchImpl, apiBase, cleanToken, 'GET', `/accounts/${accountId}/workers/scripts/${name}/settings`,
+    )
+    if (res.ok) return { exists: true, res }
+    if (res.status === 404 || res.payload?.errors?.[0]?.code === 10007) return { exists: false, res: null }
+    throw new Error(formatApiError(res.status, res.payload, '無法檢查既有雲端教室'))
+  }
+
+  let targetScriptName = SCRIPT_NAME
+  let settingsCheck = await checkScriptSettings(SCRIPT_NAME)
+  if (!settingsCheck.exists) {
+    const legacyCheck = await checkScriptSettings(LEGACY_SCRIPT_NAME)
+    if (legacyCheck.exists) {
+      targetScriptName = LEGACY_SCRIPT_NAME
+      settingsCheck = legacyCheck
+    }
+  }
+  const settingsRes = settingsCheck.res
+  const existingBindings = settingsRes?.ok ? (settingsRes.payload?.result?.bindings || []) : []
   const hasExistingRoom = Boolean(
-    settingsRes.ok && (
+    settingsRes?.ok && (
       settingsRes.payload?.result?.migration_tag ||
       existingBindings.some((item) => item?.type === 'durable_object_namespace' && item?.name === 'ROOM')
     ),
@@ -127,7 +144,7 @@ async function deployClassroom({
     form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }), 'metadata.json')
     form.append('worker.js', new Blob([code], { type: 'application/javascript+module' }), 'worker.js')
     return cfRequest(
-      fetchImpl, apiBase, cleanToken, 'PUT', `/accounts/${accountId}/workers/scripts/${SCRIPT_NAME}`,
+      fetchImpl, apiBase, cleanToken, 'PUT', `/accounts/${accountId}/workers/scripts/${targetScriptName}`,
       { body: form },
     )
   }
@@ -147,7 +164,7 @@ async function deployClassroom({
 
   onProgress?.('4/4 正在寫入教師密碼並啟用教室網址…')
   const secretRes = await cfRequest(
-    fetchImpl, apiBase, cleanToken, 'PUT', `/accounts/${accountId}/workers/scripts/${SCRIPT_NAME}/secrets`,
+    fetchImpl, apiBase, cleanToken, 'PUT', `/accounts/${accountId}/workers/scripts/${targetScriptName}/secrets`,
     { body: { name: 'HOST_KEY', text: cleanPassword, type: 'secret_text' } },
   )
   if (!secretRes.ok) {
@@ -155,7 +172,7 @@ async function deployClassroom({
   }
 
   const enableRes = await cfRequest(
-    fetchImpl, apiBase, cleanToken, 'POST', `/accounts/${accountId}/workers/scripts/${SCRIPT_NAME}/subdomain`,
+    fetchImpl, apiBase, cleanToken, 'POST', `/accounts/${accountId}/workers/scripts/${targetScriptName}/subdomain`,
     { body: { enabled: true, previews_enabled: false } },
   )
   if (!enableRes.ok) {
@@ -163,10 +180,10 @@ async function deployClassroom({
   }
 
   return {
-    origin: `https://${SCRIPT_NAME}.${subdomain}.workers.dev`,
+    origin: `https://${targetScriptName}.${subdomain}.workers.dev`,
     accountName: account.name || '',
     updated: hasExistingRoom,
   }
 }
 
-module.exports = { deployClassroom, SCRIPT_NAME }
+module.exports = { deployClassroom, SCRIPT_NAME, LEGACY_SCRIPT_NAME }

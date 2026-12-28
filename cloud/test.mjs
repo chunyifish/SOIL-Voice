@@ -30,10 +30,10 @@ test('cloud credential validation', () => {
   assert.equal(validateKey('中文密碼123456'), '')
 })
 
-test('one-click Cloudflare deployer (first deploy, re-deploy, auth error)', async () => {
+test('one-click Cloudflare deployer (first deploy, re-deploy, legacy compat, auth error)', async () => {
   const calls = []
   let createdSubdomain = ''
-  let hasExistingMigration = false
+  const existingScripts = new Set()
   let lastMetadata = null
   let lastSecret = null
   const mockFetch = async (url, options = {}) => {
@@ -53,42 +53,46 @@ test('one-click Cloudflare deployer (first deploy, re-deploy, auth error)', asyn
       createdSubdomain = JSON.parse(options.body).subdomain
       return Response.json({ success: true, result: { subdomain: createdSubdomain } })
     }
-    if (u.pathname === '/client/v4/accounts/acc123/workers/scripts/mic-interpreter-cloud/settings') {
-      if (!hasExistingMigration) return Response.json({ success: false, errors: [] }, { status: 404 })
-      return Response.json({ success: true, result: { migration_tag: 'v1' } })
-    }
-    if (u.pathname === '/client/v4/accounts/acc123/workers/scripts/mic-interpreter-cloud' && options.method === 'PUT') {
-      const metaBlob = options.body.get('metadata')
-      lastMetadata = JSON.parse(await metaBlob.text())
-      const workerBlob = options.body.get('worker.js')
-      assert.match(await workerBlob.text(), /INLINE_ASSETS/)
-      return Response.json({ success: true, result: { id: 'mic-interpreter-cloud' } })
-    }
-    if (u.pathname === '/client/v4/accounts/acc123/workers/scripts/mic-interpreter-cloud/secrets' && options.method === 'PUT') {
-      lastSecret = JSON.parse(options.body)
-      return Response.json({ success: true, result: { name: lastSecret.name, type: 'secret_text' } })
-    }
-    if (u.pathname === '/client/v4/accounts/acc123/workers/scripts/mic-interpreter-cloud/subdomain' && options.method === 'POST') {
-      assert.deepEqual(JSON.parse(options.body), { enabled: true, previews_enabled: false })
-      return Response.json({ success: true, result: { enabled: true } })
+    const scriptMatch = u.pathname.match(/^\/client\/v4\/accounts\/acc123\/workers\/scripts\/(soil-voice|mic-interpreter-cloud)(?:\/(settings|secrets|subdomain))?$/)
+    if (scriptMatch) {
+      const [, scriptName, action] = scriptMatch
+      if (action === 'settings') {
+        if (!existingScripts.has(scriptName)) return Response.json({ success: false, errors: [] }, { status: 404 })
+        return Response.json({ success: true, result: { migration_tag: 'v1' } })
+      }
+      if (!action && options.method === 'PUT') {
+        const metaBlob = options.body.get('metadata')
+        lastMetadata = JSON.parse(await metaBlob.text())
+        const workerBlob = options.body.get('worker.js')
+        assert.match(await workerBlob.text(), /INLINE_ASSETS/)
+        return Response.json({ success: true, result: { id: scriptName } })
+      }
+      if (action === 'secrets' && options.method === 'PUT') {
+        lastSecret = JSON.parse(options.body)
+        return Response.json({ success: true, result: { name: lastSecret.name, type: 'secret_text' } })
+      }
+      if (action === 'subdomain' && options.method === 'POST') {
+        assert.deepEqual(JSON.parse(options.body), { enabled: true, previews_enabled: false })
+        return Response.json({ success: true, result: { enabled: true } })
+      }
     }
     return Response.json({ success: false }, { status: 404 })
   }
 
-  // First deploy: auto-creates workers.dev subdomain + applies v1 SQLite DO migration
+  // First deploy on brand-new account: auto-creates class-xxxxxxxx subdomain + deploys soil-voice with v1 migration
   const first = await deployClassroom({
     token: 'valid-cf-token-1234567890',
     password: 'MyClass-2026!',
     fetchImpl: mockFetch,
   })
-  assert.match(createdSubdomain, /^soil-voice-[0-9a-f]{8}$/)
-  assert.equal(first.origin, `https://mic-interpreter-cloud.${createdSubdomain}.workers.dev`)
+  assert.match(createdSubdomain, /^class-[0-9a-f]{8}$/)
+  assert.equal(first.origin, `https://soil-voice.${createdSubdomain}.workers.dev`)
   assert.equal(first.updated, false)
   assert.deepEqual(lastMetadata.migrations, { new_tag: 'v1', new_sqlite_classes: ['Classroom'] })
   assert.deepEqual(lastSecret, { name: 'HOST_KEY', text: 'MyClass-2026!', type: 'secret_text' })
 
-  // Re-deploy on existing classroom: reuses subdomain and omits migrations
-  hasExistingMigration = true
+  // Re-deploy on existing soil-voice classroom: reuses subdomain and omits migrations
+  existingScripts.add('soil-voice')
   const second = await deployClassroom({
     token: 'valid-cf-token-1234567890',
     password: 'NewPassword-2027!',
@@ -98,6 +102,19 @@ test('one-click Cloudflare deployer (first deploy, re-deploy, auth error)', asyn
   assert.equal(second.updated, true)
   assert.equal(lastMetadata.migrations, undefined)
   assert.equal(lastSecret.text, 'NewPassword-2027!')
+
+  // Legacy teacher account (only mic-interpreter-cloud exists): keeps updating legacy Worker URL
+  existingScripts.clear()
+  existingScripts.add('mic-interpreter-cloud')
+  const legacy = await deployClassroom({
+    token: 'valid-cf-token-1234567890',
+    password: 'LegacyPassword-2028!',
+    fetchImpl: mockFetch,
+  })
+  assert.equal(legacy.origin, `https://mic-interpreter-cloud.${createdSubdomain}.workers.dev`)
+  assert.equal(legacy.updated, true)
+  assert.equal(lastMetadata.migrations, undefined)
+  assert.equal(lastSecret.text, 'LegacyPassword-2028!')
 
   // Invalid token error
   await assert.rejects(
