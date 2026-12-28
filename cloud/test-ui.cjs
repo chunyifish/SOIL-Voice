@@ -72,7 +72,8 @@ if (!process.versions.electron) {
     throw new Error('timeout: ' + reason)
   }
 
-  require(process.env.SOIL_VOICE_TEST_MAIN || path.resolve(__dirname, '../outputs/SOIL-Voice-Cloud-Windows-x64-v0.1.2/resources/app.asar/app/main.cjs'))
+  const { version } = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../package.json'), 'utf8'))
+  require(process.env.SOIL_VOICE_TEST_MAIN || path.resolve(__dirname, `../outputs/SOIL-Voice-Cloud-Windows-x64-v${version}/resources/app.asar/app/main.cjs`))
 
   app.whenReady().then(async () => {
     let teacher

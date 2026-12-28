@@ -18,7 +18,7 @@ const { version, main, dependencies } = JSON.parse(readFileSync('../package.json
 const pkg = { version, main, dependencies, private: true }
 stageProductionDependencies(pkg, stage)
 pkg.name = 'mic-interpreter-cloud'
-pkg.productName = '麥克風即時翻譯雲端版'
+pkg.productName = 'SOIL Voice 雲端版'
 writeFileSync(stage + '/package.json', JSON.stringify(pkg))
 
 edit(app + 'index.html', /SOIL Voice/g, 'SOIL Voice · 雲端版')
@@ -222,7 +222,7 @@ if (!bundledWorker.includes('INLINE_ASSETS') || bundledWorker.includes('env.ASSE
 }
 writeFileSync(app + 'worker-bundle.mjs', bundledWorker)
 
-const target = process.env.SOIL_VOICE_CLOUD_OUTPUT || '../outputs/SOIL-Voice-Cloud-Windows-x64-v0.1.2'
+const target = process.env.SOIL_VOICE_CLOUD_OUTPUT || `../outputs/SOIL-Voice-Cloud-Windows-x64-v${version}`
 if (!existsSync(target)) {
   cpSync('../node_modules/electron/dist', target, { recursive: true, filter: path => !path.endsWith('default_app.asar') })
   renameSync(target + '/electron.exe', target + '/SOIL-Voice-Cloud.exe')

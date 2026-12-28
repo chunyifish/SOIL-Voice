@@ -2,12 +2,12 @@ import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 const source = fileURLToPath(new URL('.', import.meta.url))
-const target = (process.env.SOIL_VOICE_CLOUD_OUTPUT || source + '../outputs/SOIL-Voice-Cloud-Windows-x64-v0.1.2') + '/'
+const { version } = JSON.parse(readFileSync(source + '../package.json', 'utf8'))
+const target = (process.env.SOIL_VOICE_CLOUD_OUTPUT || source + `../outputs/SOIL-Voice-Cloud-Windows-x64-v${version}`) + '/'
 mkdirSync(target + 'transfer', { recursive: true })
 function copyGuide(file) {
   const updated = readFileSync(source + file, 'utf8')
     .replaceAll('麥克風即時翻譯', 'SOIL Voice')
-    .replaceAll('<main>', '<main><aside>本包為 SOIL Voice。部分截圖顯示更名前的舊版，請執行本包中的 SOIL-Voice-Cloud.exe。</aside>')
   writeFileSync(target + file, updated)
 }
 copyGuide('README.md')

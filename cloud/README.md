@@ -20,14 +20,14 @@
 ### 換到另一台 Windows 電腦
 
 **方式一（最方便，推薦）：直接在介面登入**
-1. 將乾淨的 `SOIL-Voice-Cloud-Windows-x64-v0.1.2` 資料夾帶到新電腦，開啟 `SOIL-Voice-Cloud.exe`。
+1. 將乾淨的 `SOIL-Voice-Cloud-Windows-x64-v0.1.3` 資料夾帶到新電腦，開啟 `SOIL-Voice-Cloud.exe`。
 2. 在右側「雲端手機口譯」直接輸入你的 **教室網址**（例如 `https://soil-voice.class-xxxxxxxx.workers.dev`；新帳號由精靈部署時使用 Worker 名稱 `soil-voice` 與自動產生的 `class-xxxxxxxx` 子網域，若帳號已建有舊版 `mic-interpreter-cloud` 則會自動沿用原網址）與 **教師密碼**（即部署時設定的 `HOST_KEY`，8 字元以上英數或符號，不可含空白；若原本是 64 碼隨機金鑰，也可執行一次 `npx wrangler secret put HOST_KEY` 改成好記的密碼）。
 3. 若是自己的電腦，勾選「記住教室設定」，連線成功後會以目前 Windows 帳戶透過 DPAPI 加密保存，下次密碼留空即可直接開課；若是公用教室電腦，**不要勾選**，關閉程式就自動清除。
 
 **方式二（選用）：透過 `.micteacher` 加密檔移轉**
 若原本已用舊流程建立 64 碼隨機金鑰且不想手動複製，仍可沿用 `匯出教師憑證.bat` / `匯入教師憑證.bat`（程式會自動讀取原本匯入的 `%LOCALAPPDATA%\MicInterpreterCloud\teacher.dpapi`）：
 1. 在原電腦雙擊「匯出教師憑證.bat」，選擇程式資料夾以外的新檔名，輸入兩次相同的移轉密碼（至少 12 個字元）。請使用獨立長密碼，忘記密碼可回原電腦重新匯出。
-2. 將整個 SOIL-Voice-Cloud-Windows-x64-v0.1.2 資料夾和加密的 .micteacher 檔移到新電腦。密碼請分開保存。勿把移轉檔放入公開發行包。
+2. 將整個 SOIL-Voice-Cloud-Windows-x64-v0.1.3 資料夾和加密的 .micteacher 檔移到新電腦。密碼請分開保存。勿把移轉檔放入公開發行包。
 3. 在新電腦雙擊「匯入教師憑證.bat」，選取移轉檔並輸入密碼。已有相同憑證時會保留原檔。已有不同憑證時，只有輸入大寫 YES 才會備份並替換。
 4. 確認原電腦已關閉手機口譯。開啟 SOIL-Voice-Cloud.exe，按「開啟手機口譯」並掃碼驗證。確認後可刪除不再需要的移轉檔。翻譯前請另外輸入 Gemini 金鑰。
 
@@ -39,7 +39,7 @@
 
 只更新移轉工具及說明時，在專案根目錄執行 node cloud/install-transfer.mjs。再以 Windows PowerShell 5.1 執行 cloud/test-transfer.ps1，用模擬資料驗證移轉。
 
-在 Windows x64 使用 Node.js 24，先在專案根目錄執行 `npm install` 和 `node node_modules/electron/install.js`，再切換到 `cloud` 目錄，依序執行 `npm ci`、`npm run build`、`npm test`。打包時複製共用的 app 原始碼，僅在雲端副本替換手機模組，輸出至 `outputs/SOIL-Voice-Cloud-Windows-x64-v0.1.2`。雲端版不需要 cloudflared.exe。
+在 Windows x64 使用 Node.js 24，先在專案根目錄執行 `npm install` 和 `node node_modules/electron/install.js`，再切換到 `cloud` 目錄，依序執行 `npm ci`、`npm run build`、`npm test`。打包時複製共用的 app 原始碼，僅在雲端副本替換手機模組，輸出至 `outputs/SOIL-Voice-Cloud-Windows-x64-v0.1.3`。雲端版不需要 cloudflared.exe。
 
 在 cloud 內執行 npx wrangler deploy --dry-run 檢查部署包。更新線上服務需在確認帳戶和時段後才執行 npx wrangler deploy。教師端和 Worker 的語言代碼順序需一致，二進位音訊首位元組以 languages.json 順序識別語言。線上 QR 測試從專案根目錄執行 node_modules\.bin\electron.cmd cloud/smoke.cjs，會實際建立及關閉教室。
 

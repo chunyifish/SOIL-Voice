@@ -5,12 +5,13 @@ import { randomBytes } from 'node:crypto'
 import { setTimeout as delay } from 'node:timers/promises'
 import { createRequire } from 'node:module'
 import { extractAll } from '@electron/asar'
-import { mkdtempSync } from 'node:fs'
+import { mkdtempSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import WebSocket from 'ws'
 
 const folder = mkdtempSync('dist/qa-')
-extractAll(process.env.SOIL_VOICE_TEST_ASAR || '../outputs/SOIL-Voice-Cloud-Windows-x64-v0.1.2/resources/app.asar', folder)
+const { version } = JSON.parse(readFileSync('../package.json', 'utf8'))
+extractAll(process.env.SOIL_VOICE_TEST_ASAR || `../outputs/SOIL-Voice-Cloud-Windows-x64-v${version}/resources/app.asar`, folder)
 const { connectRoom } = createRequire(import.meta.url)(resolve(folder, 'app/relay.cjs'))
 const { normalizeOrigin, validateKey } = createRequire(import.meta.url)(resolve(folder, 'app/cloud-store.cjs'))
 const { deployClassroom } = createRequire(import.meta.url)(resolve(folder, 'app/deploy-cloudflare.cjs'))

@@ -1,15 +1,16 @@
-name: Release Windows Portable
+name: Release Windows Portable & Cloud
 
 on:
   push:
     tags:
       - 'v*'
+      - 'soil-voice-v*'
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. soil-voice-v0.1.2)'
+        description: 'Release tag (e.g. soil-voice-v0.1.3)'
         required: true
-        default: 'soil-voice-v0.1.2'
+        default: 'soil-voice-v0.1.3'
 
 permissions:
   contents: write
@@ -24,8 +25,22 @@ jobs:
         with:
           node-version: 22
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Read package version
+        shell: pwsh
+        run: |
+          $ver = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          "SOIL_VERSION=$ver" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "SOIL_TAG_VER=v$ver" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "SOIL_VOICE_BUILD_SUFFIX=v$ver" | Out-File -FilePath $env:GITHUB_ENV -Append
+
       - name: Install dependencies
-        run: npm install
+        run: |
+          npm install
+          npm --prefix cloud ci
 
       - name: Ensure Electron binary is downloaded
         run: node node_modules/electron/install.js
@@ -36,27 +51,86 @@ jobs:
       - name: Run Electron offline smoke test
         run: npx electron test/smoke-electron.cjs
 
-      - name: Download Windows icon editor
+      - name: Download Windows icon editor and ensure NSIS
         shell: pwsh
         run: |
           Invoke-WebRequest https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe -OutFile "$env:RUNNER_TEMP/rcedit-x64.exe"
           "SOIL_VOICE_RCEDIT=$env:RUNNER_TEMP/rcedit-x64.exe" | Out-File -FilePath $env:GITHUB_ENV -Append
+          if (-not (Get-Command makensis -ErrorAction SilentlyContinue)) {
+            $chocoNsis = "C:\Program Files (x86)\NSIS\makensis.exe"
+            if (-not (Test-Path $chocoNsis)) {
+              choco install nsis -y --no-progress
+            }
+          }
+          $makensis = (Get-Command makensis -ErrorAction SilentlyContinue).Source
+          if (-not $makensis) { $makensis = "C:\Program Files (x86)\NSIS\makensis.exe" }
+          if (-not (Test-Path $makensis)) { throw "makensis.exe not found" }
+          "MAKENSIS=$makensis" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "SOIL_VOICE_MAKENSIS=$makensis" | Out-File -FilePath $env:GITHUB_ENV -Append
 
-      - name: Build Windows x64 portable ZIP
+      - name: Build Local Windows x64 portable ZIP
         run: npm run pack
 
-      - name: Verify packaged app.asar with offline smoke test
+      - name: Verify packaged Local app.asar with offline smoke test
         shell: pwsh
         run: |
-          $env:MIC_INTERPRETER_TEST_APP = (Resolve-Path outputs/SOIL-Voice-Windows-x64-v0.1.2/resources/app.asar).Path
+          $env:MIC_INTERPRETER_TEST_APP = (Resolve-Path "outputs/SOIL-Voice-Windows-x64-$env:SOIL_TAG_VER/resources/app.asar").Path
           npx electron test/smoke-electron.cjs
+
+      - name: Build Cloud Windows x64 portable folder
+        run: npm --prefix cloud run build
+
+      - name: Verify packaged Cloud app.asar
+        shell: pwsh
+        run: |
+          $cloudAsar = (Resolve-Path "outputs/SOIL-Voice-Cloud-Windows-x64-$env:SOIL_TAG_VER/resources/app.asar").Path
+          $env:SOIL_VOICE_TEST_ASAR = $cloudAsar
+          $env:SOIL_VOICE_TEST_MAIN = "$cloudAsar/app/main.cjs"
+          npm --prefix cloud test
+          npx electron cloud/test-ui.cjs
+
+      - name: Archive Cloud Windows x64 portable ZIP and checksum
+        shell: pwsh
+        run: |
+          $folder = "SOIL-Voice-Cloud-Windows-x64-$env:SOIL_TAG_VER"
+          $zip = "outputs/$folder.zip"
+          Remove-Item $zip -Force -ErrorAction SilentlyContinue
+          tar.exe -a -c -f $zip -C outputs $folder
+          if ($LASTEXITCODE -ne 0) { throw "tar.exe failed" }
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToUpper()
+          "$hash  $folder.zip" | Out-File -FilePath "$zip.sha256" -Encoding ascii
+
+      - name: Build Setup installers (Local & Cloud)
+        run: python scripts/build-installers.py
+
+      - name: Build single-file portable EXEs (Local & Cloud)
+        shell: pwsh
+        run: |
+          $localZip = "outputs/SOIL-Voice-Windows-x64-$env:SOIL_TAG_VER.zip"
+          $cloudZip = "outputs/SOIL-Voice-Cloud-Windows-x64-$env:SOIL_TAG_VER.zip"
+          $localHash = ((Get-Content "$localZip.sha256" -Raw).Trim() -split '\s+')[0]
+          $cloudHash = ((Get-Content "$cloudZip.sha256" -Raw).Trim() -split '\s+')[0]
+          python scripts/portable.py $localZip app/soil-voice.ico outputs/single --name "SOIL-Voice-Local-Portable-$env:SOIL_TAG_VER" --exe "SOIL-Voice.exe" --sha256 $localHash
+          if ($LASTEXITCODE -ne 0) { throw "Local portable build failed" }
+          python scripts/portable.py $cloudZip app/soil-voice.ico outputs/single --name "SOIL-Voice-Cloud-Portable-$env:SOIL_TAG_VER" --exe "SOIL-Voice-Cloud.exe" --sha256 $cloudHash
+          if ($LASTEXITCODE -ne 0) { throw "Cloud portable build failed" }
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
-          name: SOIL Voice 本機版 ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+          name: SOIL Voice ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
           generate_release_notes: true
           files: |
-            outputs/SOIL-Voice-Windows-x64-v0.1.2.zip
-            outputs/SOIL-Voice-Windows-x64-v0.1.2.zip.sha256
+            outputs/SOIL-Voice-Windows-x64-${{ env.SOIL_TAG_VER }}.zip
+            outputs/SOIL-Voice-Windows-x64-${{ env.SOIL_TAG_VER }}.zip.sha256
+            outputs/SOIL-Voice-Cloud-Windows-x64-${{ env.SOIL_TAG_VER }}.zip
+            outputs/SOIL-Voice-Cloud-Windows-x64-${{ env.SOIL_TAG_VER }}.zip.sha256
+            outputs/SOIL-Voice-Local-Setup-${{ env.SOIL_TAG_VER }}.exe
+            outputs/SOIL-Voice-Local-Setup-${{ env.SOIL_TAG_VER }}.exe.sha256
+            outputs/SOIL-Voice-Cloud-Setup-${{ env.SOIL_TAG_VER }}.exe
+            outputs/SOIL-Voice-Cloud-Setup-${{ env.SOIL_TAG_VER }}.exe.sha256
+            outputs/single/SOIL-Voice-Local-Portable-${{ env.SOIL_TAG_VER }}.exe
+            outputs/single/SOIL-Voice-Local-Portable-${{ env.SOIL_TAG_VER }}.exe.sha256
+            outputs/single/SOIL-Voice-Cloud-Portable-${{ env.SOIL_TAG_VER }}.exe
+            outputs/single/SOIL-Voice-Cloud-Portable-${{ env.SOIL_TAG_VER }}.exe.sha256

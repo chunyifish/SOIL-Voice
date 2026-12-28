@@ -1,7 +1,7 @@
 """Build single-file Windows launchers from SHA-256 verified release ZIPs."""
 from pathlib import Path
 from hashlib import file_digest
-import subprocess, tempfile, zipfile, sys, os
+import argparse, subprocess, tempfile, zipfile, os
 
 packages = {
     'SOIL-Voice-Local-Portable-v0.1.2': ('SOIL-Voice.exe', 'dd7ac503b123c8fc8db6ab584cc5d9a6decc9757efd60d89c06585f1403f8377'),
@@ -12,11 +12,15 @@ def sha(path):
     with path.open('rb') as stream:
         return file_digest(stream, 'sha256').hexdigest()
 
-def build(archive, icon, dest):
+def build(archive, icon, dest, name=None, exe=None, expected_sha256=None):
     digest = sha(archive)
-    name, exe = next(((n,e) for n,(e,h) in packages.items() if digest == h), (None,None))
-    if not name:
-        raise ValueError('Unexpected release archive hash')
+    if name and exe:
+        if expected_sha256 and digest.lower() != expected_sha256.strip().lower():
+            raise ValueError(f'Archive SHA-256 mismatch: expected {expected_sha256}, got {digest}')
+    else:
+        name, exe = next(((n,e) for n,(e,h) in packages.items() if digest == h), (None,None))
+        if not name:
+            raise ValueError('Unexpected release archive hash')
     dest.mkdir(exist_ok=True, parents=True)
     out = dest / (name+'.exe')
     if out.exists():
@@ -60,4 +64,13 @@ SectionEnd
     print(out, out.stat().st_size,flush=True)
 
 if __name__=='__main__':
-    build(*(Path(p).resolve() for p in sys.argv[1:]))
+    parser = argparse.ArgumentParser()
+    parser.add_argument('archive')
+    parser.add_argument('icon')
+    parser.add_argument('dest')
+    parser.add_argument('--name')
+    parser.add_argument('--exe')
+    parser.add_argument('--sha256')
+    args = parser.parse_args()
+    build(Path(args.archive).resolve(), Path(args.icon).resolve(), Path(args.dest).resolve(),
+          name=args.name, exe=args.exe, expected_sha256=args.sha256)

@@ -7,8 +7,9 @@ const CLOUDFLARED_URL = 'https://github.com/cloudflare/cloudflared/releases/late
 const FORBIDDEN_PATTERNS = [/\.dpapi($|\.)/i, /\.micteacher$/i, /^\.env($|\.)/i, /\.log$/i]
 
 const root = path.resolve(__dirname, '..')
+const rootVersion = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8')).version
 const outputsDir = path.join(root, 'outputs')
-const outputSuffix = process.env.SOIL_VOICE_BUILD_SUFFIX || 'v0.1.2'
+const outputSuffix = process.env.SOIL_VOICE_BUILD_SUFFIX || `v${rootVersion}`
 if (!/^[a-z0-9.-]+$/i.test(outputSuffix)) throw new Error('Invalid SOIL_VOICE_BUILD_SUFFIX')
 const portableDir = path.join(outputsDir, `SOIL-Voice-Windows-x64-${outputSuffix}`)
 const cacheDir = path.join(outputsDir, '.cache')
