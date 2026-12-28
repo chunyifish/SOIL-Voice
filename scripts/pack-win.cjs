@@ -106,7 +106,18 @@ function stageProductionDependencies(rootPkg, destRoot) {
 
 function createZipArchive() {
   fs.rmSync(zipPath, { force: true })
-  execFileSync('tar.exe', ['-a', '-c', '-f', zipPath, '-C', stageZipDir, 'SOIL-Voice'], {
+  const py = [
+    'import os, sys, zipfile',
+    'zip_path, base_dir, folder = sys.argv[1], sys.argv[2], sys.argv[3]',
+    'src = os.path.join(base_dir, folder)',
+    'with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:',
+    '    for dirpath, _, filenames in os.walk(src):',
+    '        for fn in sorted(filenames):',
+    '            full = os.path.join(dirpath, fn)',
+    '            arc = os.path.relpath(full, base_dir).replace(os.sep, "/")',
+    '            zf.write(full, arc)',
+  ].join('\n')
+  execFileSync('python', ['-c', py, zipPath, stageZipDir, 'SOIL-Voice'], {
     stdio: 'inherit',
   })
 }

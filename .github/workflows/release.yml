@@ -95,8 +95,18 @@ jobs:
           $folder = "SOIL-Voice-Cloud-Windows-x64-$env:SOIL_TAG_VER"
           $zip = "outputs/$folder.zip"
           Remove-Item $zip -Force -ErrorAction SilentlyContinue
-          tar.exe -a -c -f $zip -C outputs $folder
-          if ($LASTEXITCODE -ne 0) { throw "tar.exe failed" }
+          python -c '
+          import os, sys, zipfile
+          zip_path, base_dir, folder = sys.argv[1], sys.argv[2], sys.argv[3]
+          src = os.path.join(base_dir, folder)
+          with zipfile.ZipFile(zip_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
+              for dirpath, _, filenames in os.walk(src):
+                  for fn in sorted(filenames):
+                      full = os.path.join(dirpath, fn)
+                      arc = os.path.relpath(full, base_dir).replace(os.sep, "/")
+                      zf.write(full, arc)
+          ' $zip outputs $folder
+          if ($LASTEXITCODE -ne 0) { throw "ZIP archive failed" }
           $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToUpper()
           "$hash  $folder.zip" | Out-File -FilePath "$zip.sha256" -Encoding ascii
 
